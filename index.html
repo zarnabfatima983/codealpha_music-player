@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Player Card -->
+    <div class="player-card">
+
+      <!-- Album Art -->
+      <div class="album-art-wrapper">
+        <div class="album-art" id="albumArt">
+          <svg class="default-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#1e1e2e" stroke="#7c3aed" stroke-width="2"/>
+            <circle cx="50" cy="50" r="18" fill="#7c3aed" opacity="0.3"/>
+            <circle cx="50" cy="50" r="6" fill="#7c3aed"/>
+            <path d="M50 10 A40 40 0 0 1 90 50" stroke="#7c3aed" stroke-width="3" fill="none" opacity="0.5"/>
+            <path d="M50 10 A40 40 0 0 0 10 50" stroke="#a78bfa" stroke-width="3" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="spinning-ring"></div>
+      </div>
+
+      <!-- Song Info -->
+      <div class="song-info">
+        <h2 class="song-title" id="songTitle">Select a Song</h2>
+        <p class="song-artist" id="songArtist">—</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <span class="time" id="currentTime">0:00</span>
+        <div class="progress-bar-track" id="progressTrack">
+          <div class="progress-bar-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+        </div>
+        <span class="time" id="totalDuration">0:00</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="ctrl-btn secondary" id="shuffleBtn" title="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M16 3h5v5l-1.5-1.5-4.5 4.5-1.5-1.5 4.5-4.5L16 3zM4 5l6.5 6.5-1.5 1.5L3 6.5 4 5zm12 9.5l4.5 4.5L22 17v5h-5l1.5-1.5-4.5-4.5 1.5-1.5zM4 19l5-5 1.5 1.5L6 19.5 7.5 21H3v-5l1 3z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="prevBtn" title="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="ctrl-btn play-btn" id="playPauseBtn" title="Play / Pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="nextBtn" title="Next">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm2-8.14L11.03 12 8 14.14V9.86zM16 6h2v12h-2z"/></svg>
+        </button>
+        <button class="ctrl-btn secondary" id="repeatBtn" title="Repeat">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-section">
+        <button class="vol-icon" id="muteBtn" title="Mute">
+          <svg id="volIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+        <div class="volume-track" id="volumeTrack">
+          <div class="volume-fill" id="volumeFill" style="width:70%"></div>
+          <div class="volume-thumb" id="volumeThumb" style="left:70%"></div>
+        </div>
+        <span class="vol-label" id="volLabel">70%</span>
+      </div>
+
+    </div>
+
+    <!-- Playlist Panel -->
+    <div class="playlist-panel">
+      <div class="playlist-header">
+        <h3>Playlist</h3>
+        <span class="track-count" id="trackCount">0 tracks</span>
+      </div>
+
+      <div class="playlist-add">
+        <label class="add-btn" for="fileInput">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Add Songs
+        </label>
+        <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+      </div>
+
+      <ul class="playlist" id="playlist">
+        <li class="empty-state">No songs yet — add some above</li>
+      </ul>
+
+      <div class="autoplay-row">
+        <label class="toggle-label" for="autoplayToggle">
+          <span>Autoplay</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="autoplayToggle" checked />
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Hidden audio element -->
+  <audio id="audioEl"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
